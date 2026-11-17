@@ -1,12 +1,12 @@
 use std::sync::Arc;
 
 use axum::Router;
-use media_notes::credit::media_of;
-use media_notes::failure::{Failure, Outcome};
-use media_notes::mcp::answer;
-use media_notes::protocol::{Media, Site};
-use media_notes::source::{link_at, page_of, range, source_of};
-use media_notes::store::Store;
+use media_notes::Store;
+use media_notes::answer;
+use media_notes::media_of;
+use media_notes::{Failure, Outcome};
+use media_notes::{Media, Site};
+use media_notes::{link_at, page_of, range, source_of};
 use rmcp::handler::server::router::tool::ToolRouter;
 use rmcp::handler::server::wrapper::Parameters;
 use rmcp::model::{CallToolResult, ContentBlock, Implementation, ServerCapabilities, ServerConfig};
@@ -14,12 +14,12 @@ use rmcp::{ErrorData, ServerHandler, tool, tool_handler, tool_router};
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
-use crate::protocol::{
+use crate::entities::still::Stills;
+use crate::entities::taste::{Taste, forecasts, paired, predicted, stated};
+use crate::shared::protocol::{
     Aspect, Choice, Clip, Forecast, Judgement, Mark, Pair, PairInput, PredictionInput, Statement,
     StatementInput, Verb, Verdict,
 };
-use crate::stills::Stills;
-use crate::taste::{Taste, forecasts, paired, predicted, stated};
 
 pub const PORT: u16 = 47_230;
 const NOT_MEDIA: &str = "開けるリンクではありません";
@@ -441,17 +441,17 @@ pub async fn serve(serving: Serving) -> std::io::Result<()> {
 
 #[cfg(test)]
 mod tests {
-    use media_notes::protocol::{Media, Site, Source};
-    use media_notes::store::Store;
+    use media_notes::Store;
+    use media_notes::{Media, Site, Source};
     use tokio::net::TcpListener;
 
     use std::sync::Arc;
 
     use super::{ListInput, Serving, listed, router};
-    use crate::commands::{TABLE, saved};
-    use crate::protocol::{Aspect, MarkInput, Verb};
-    use crate::stills::Stills;
-    use crate::taste::Taste;
+    use crate::entities::mark::{TABLE, saved};
+    use crate::entities::still::Stills;
+    use crate::entities::taste::Taste;
+    use crate::shared::protocol::{Aspect, MarkInput, Verb};
 
     const INITIALIZE: &str = r#"{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"test","version":"0"}}}"#;
 

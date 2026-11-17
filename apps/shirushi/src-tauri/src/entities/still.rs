@@ -1,7 +1,7 @@
 use std::path::Path;
 
-use media_notes::failure::Outcome;
-use media_notes::store::Store;
+use media_notes::Outcome;
+use media_notes::Store;
 use serde::{Deserialize, Serialize};
 
 const TABLE: &str = "stills";

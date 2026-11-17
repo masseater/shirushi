@@ -1,10 +1,10 @@
 use std::path::Path;
 
-use media_notes::failure::{Failure, Outcome};
-use media_notes::protocol::Source;
-use media_notes::store::{Row, Store, fresh_id, now};
+use media_notes::Source;
+use media_notes::{Failure, Outcome};
+use media_notes::{Row, Store, fresh_id, now};
 
-use crate::protocol::{
+use crate::shared::protocol::{
     Choice, Forecast, Judgement, Mark, Pair, PairInput, Prediction, PredictionInput, Statement,
     StatementInput, Verdict,
 };
@@ -154,10 +154,10 @@ pub fn forecasts(taste: &Taste, marks: &[Mark], source: Option<&Source>) -> Outc
 
 #[cfg(test)]
 mod tests {
-    use media_notes::protocol::{Media, Site, Source};
+    use media_notes::{Media, Site, Source};
 
     use super::{Taste, chosen, forecasts, judged, paired, predicted, stated, verdict_of};
-    use crate::protocol::{
+    use crate::shared::protocol::{
         Choice, Clip, Judgement, Mark, PairInput, PredictionInput, StatementInput, Verb, Verdict,
     };
 
@@ -206,7 +206,7 @@ mod tests {
         .expect("paired");
         assert_eq!(pair.choice, None);
         chosen(&taste, &pair.id, Choice::Second).expect("chosen");
-        let pairs: Vec<crate::protocol::Pair> = taste.pairs.list(None).expect("pairs");
+        let pairs: Vec<crate::shared::protocol::Pair> = taste.pairs.list(None).expect("pairs");
         assert_eq!(pairs[0].choice, Some(Choice::Second));
         assert!(chosen(&taste, "missing", Choice::First).is_err());
     }
