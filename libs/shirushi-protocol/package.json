@@ -1,17 +1,21 @@
 {
-  "name": "@masseater.dev/shirushi-protocol",
+  "name": "shirushi-protocol",
   "version": "0.0.0",
   "private": true,
   "description": "Types exchanged between shirushi's screens and its Tauri side.",
   "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
   "exports": {
     ".": "./src/entities/mark/index.ts"
   },
   "dependencies": {
-    "@masseater.dev/media-notes-protocol": "workspace:*",
+    "@r_masseater/masseater-utils": "catalog:",
     "effect": "catalog:stack"
   },
   "devDependencies": {
+    "@types/node": "catalog:",
     "vite-plus": "catalog:stack"
   }
 }

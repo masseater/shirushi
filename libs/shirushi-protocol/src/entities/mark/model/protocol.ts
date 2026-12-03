@@ -1,4 +1,4 @@
-import { MediaSchema } from "@masseater.dev/media-notes-protocol";
+import { MediaSchema } from "@r_masseater/masseater-utils/desktop-shell/media-notes/protocol";
 import { Schema } from "effect";
 
 export const VerbSchema = Schema.Literals(["like", "dislike"]).annotate({ identifier: "Verb" });
