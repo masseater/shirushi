@@ -3,8 +3,8 @@ import { Effect } from "effect";
 import { AtomRegistry } from "effect/reactivity";
 import type { Judgement } from "shirushi-protocol";
 
-import { statementsAtom } from "#/entities/taste/index.ts";
 import { judgeStatement } from "#/shared/api/index.ts";
+import { statementsAtom } from "#/shared/taste/index.ts";
 
 export type Verdict = Readonly<{ id: string; judgement: Judgement }>;
 

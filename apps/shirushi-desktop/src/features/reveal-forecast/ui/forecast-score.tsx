@@ -6,9 +6,9 @@ import { Eye } from "lucide-react";
 import { useCallback } from "react";
 import type { ReactNode } from "react";
 
-import { useForecasts } from "#/entities/taste/index.ts";
 import { revealedAtom } from "#/features/reveal-forecast/model/revealed.ts";
 import { revealLabel, scoreOf } from "#/features/reveal-forecast/model/score.ts";
+import { useForecasts } from "#/shared/taste/index.ts";
 
 export const ForecastScore = ({ media }: Readonly<{ media: Media }>): ReactNode => {
   const forecasts = useForecasts(media);

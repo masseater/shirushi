@@ -4,7 +4,7 @@ import { followColorScheme } from "@r_masseater/masseater-utils/ui/color-scheme"
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
-import { MarkingPage } from "#/pages/marking/index.ts";
+import { MarkingPage } from "#/app/marking/index.ts";
 
 startScreenTelemetry("shirushi-screen");
 
