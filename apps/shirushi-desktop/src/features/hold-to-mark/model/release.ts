@@ -2,8 +2,8 @@ import { openedAtom, runtime } from "@r_masseater/masseater-utils/desktop-shell/
 import { Effect, Option } from "effect";
 import { AtomRegistry } from "effect/reactivity";
 
-import { marksAtom, posted } from "#/entities/mark/index.ts";
-import { forecastsAtom } from "#/entities/taste/index.ts";
+import { marksAtom, posted } from "#/shared/mark/index.ts";
+import { forecastsAtom } from "#/shared/taste/index.ts";
 
 import { heldAtom } from "./held.ts";
 

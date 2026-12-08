@@ -2,7 +2,7 @@ import { runtime, savedRange } from "@r_masseater/masseater-utils/desktop-shell/
 import { Array as Arr, Effect } from "effect";
 import { AtomRegistry } from "effect/reactivity";
 
-import { marksAtom, posted } from "#/entities/mark/index.ts";
+import { marksAtom, posted } from "#/shared/mark/index.ts";
 
 import { aspectsAtom, verbAtom, wordsAtom } from "./draft.ts";
 

@@ -4,8 +4,8 @@ import type { Media } from "@r_masseater/masseater-utils/desktop-shell/media-not
 import { Array as Arr, pipe } from "effect";
 import type { Forecast } from "shirushi-protocol";
 
-import { useForecasts } from "#/entities/taste/index.ts";
 import { GUESS_TONES } from "#/shared/config/index.ts";
+import { useForecasts } from "#/shared/taste/index.ts";
 
 import { revealedAtom } from "./revealed.ts";
 

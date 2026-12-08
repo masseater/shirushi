@@ -2,9 +2,9 @@ import { Array as Arr, Predicate, pipe } from "effect";
 import type { ReactNode } from "react";
 import type { Statement } from "shirushi-protocol";
 
-import { useStatements } from "#/entities/taste/index.ts";
 import { scoreOf } from "#/features/judge-statement/model/score.ts";
 import { doneLast } from "#/shared/lib/index.ts";
+import { useStatements } from "#/shared/taste/index.ts";
 
 import { StatementItem } from "./statement-item.tsx";
 

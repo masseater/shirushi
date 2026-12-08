@@ -1,6 +1,11 @@
-mod app;
-mod entities;
-mod features;
-pub mod shared;
+mod builder;
+pub mod config;
+mod judge_taste;
+mod mark;
+mod mark_songs;
+mod mcp_server;
+pub mod protocol;
+mod still;
+mod taste;
 
-pub use app::run;
+pub use builder::run;

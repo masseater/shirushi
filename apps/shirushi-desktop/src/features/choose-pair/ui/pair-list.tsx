@@ -2,8 +2,8 @@ import { Array as Arr, Predicate, pipe } from "effect";
 import type { ReactNode } from "react";
 import type { Pair } from "shirushi-protocol";
 
-import { usePairs } from "#/entities/taste/index.ts";
 import { doneLast } from "#/shared/lib/index.ts";
+import { usePairs } from "#/shared/taste/index.ts";
 
 import { PairCard } from "./pair-card.tsx";
 

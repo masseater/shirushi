@@ -3,8 +3,8 @@ import { Effect } from "effect";
 import { AtomRegistry } from "effect/reactivity";
 import type { Choice } from "shirushi-protocol";
 
-import { pairsAtom } from "#/entities/taste/index.ts";
 import { answerPair } from "#/shared/api/index.ts";
+import { pairsAtom } from "#/shared/taste/index.ts";
 
 export type Answer = Readonly<{ id: string; choice: Choice }>;
 
