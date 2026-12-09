@@ -1,8 +1,17 @@
 import { MediaSchema } from "@r_masseater/masseater-utils/desktop-shell/media-notes/protocol";
 import { Schema } from "effect";
 
-export const VerbSchema = Schema.Literals(["like", "dislike"]).annotate({ identifier: "Verb" });
+/** @hime5 shirushi-protocol.mark.verb */
+export const VERB = {
+  like: "like",
+  dislike: "dislike",
+} as const;
 
+export const VerbSchema = Schema.Literals([VERB.like, VERB.dislike]).annotate({
+  identifier: "Verb",
+});
+
+/** @hime5 shirushi-protocol.mark.aspect */
 export const AspectSchema = Schema.Literals([
   "rhythm",
   "bass",
@@ -21,6 +30,7 @@ export const AspectSchema = Schema.Literals([
   "cut",
 ]).annotate({ identifier: "Aspect" });
 
+/** @hime5 shirushi-protocol.mark.input */
 export const MarkInputSchema = Schema.Struct({
   song: MediaSchema,
   from: Schema.Finite,
@@ -30,6 +40,7 @@ export const MarkInputSchema = Schema.Struct({
   words: Schema.String,
 }).annotate({ identifier: "MarkInput" });
 
+/** @hime5 shirushi-protocol.mark.mark */
 export const MarkSchema = Schema.Struct({
   id: Schema.String,
   ...MarkInputSchema.fields,

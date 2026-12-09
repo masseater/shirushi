@@ -101,7 +101,7 @@ mod tests {
     use super::{CAPABILITY, SCREEN_PORT, builder};
 
     const COMMAND: &str = "list_marks";
-    const BINDINGS: &str = "../src/shared/api/generated/bindings.ts";
+    const BINDINGS: &str = "../src/api/generated/bindings.ts";
 
     #[test]
     fn typescript_bindings_are_current() {

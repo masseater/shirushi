@@ -1,4 +1,4 @@
-export { AspectSchema, MarkInputSchema, MarkSchema, VerbSchema } from "./protocol.ts";
+export { AspectSchema, MarkInputSchema, MarkSchema, VERB, VerbSchema } from "./protocol.ts";
 export type { Aspect, Mark, MarkInput, Verb } from "./protocol.ts";
 export {
   ChoiceSchema,
