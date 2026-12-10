@@ -8,6 +8,7 @@ import { cargoInputs } from "@r_masseater/msch/cargo-inputs";
 import { Option } from "effect";
 import { defineConfig } from "vite-plus";
 
+/** @hime5 shirushi-desktop.vite.crate */
 const crate = {
   crate: "shirushi",
   input: await cargoInputs({ directory: import.meta.dirname }),

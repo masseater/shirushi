@@ -1,0 +1,27 @@
+import { useAtomSet } from "@effect/atom-react";
+import { Option } from "effect";
+import { useCallback } from "react";
+import type { ReactNode } from "react";
+import type { Judgement, Statement } from "shirushi-protocol";
+
+import { TOGGLE } from "#/ui/index.ts";
+
+import { judgeAtom } from "./judge.ts";
+
+const LABELS: Readonly<Record<Judgement, string>> = { right: "合ってる", wrong: "違う" };
+
+export const JudgeButton = ({
+  statement,
+  judgement,
+}: Readonly<{ statement: Statement; judgement: Judgement }>): ReactNode => {
+  const judge = useAtomSet(judgeAtom);
+  const pick = useCallback(() => {
+    judge({ id: statement.id, judgement });
+  }, [judge, statement.id, judgement]);
+  const chosen = Option.contains(Option.fromNullishOr(statement.judgement), judgement);
+  return (
+    <button type="button" aria-pressed={chosen} className={TOGGLE} onClick={pick}>
+      {LABELS[judgement]}
+    </button>
+  );
+};
