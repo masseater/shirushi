@@ -1,5 +1,5 @@
 import { useAtomSet } from "@effect/atom-react";
-import { cn } from "@r_masseater/masseater-utils/ui/cn";
+import { cn } from "@r_masseater/react-ui/cn";
 import { useCallback } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
 

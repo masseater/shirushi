@@ -1,5 +1,5 @@
 import { clock } from "@r_masseater/masseater-utils/desktop-shell/media-notes";
-import { cn } from "@r_masseater/masseater-utils/ui/cn";
+import { cn } from "@r_masseater/react-ui/cn";
 import { Array as Arr, String as Str, pipe } from "effect";
 import type { ReactNode } from "react";
 import type { Mark } from "shirushi-protocol";
