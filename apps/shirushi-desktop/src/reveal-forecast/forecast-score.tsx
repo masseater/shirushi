@@ -1,6 +1,6 @@
 import { useAtom } from "@effect/atom-react";
 import type { Media } from "@r_masseater/masseater-utils/desktop-shell/media-notes/protocol";
-import { Button } from "@r_masseater/masseater-utils/ui/button";
+import { Button } from "@r_masseater/react-ui/button";
 import { Array as Arr } from "effect";
 import { Eye } from "lucide-react";
 import { useCallback } from "react";

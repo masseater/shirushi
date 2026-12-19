@@ -1,6 +1,6 @@
 import { useAtom, useAtomSet } from "@effect/atom-react";
 import { anchorAtom, rangeAtom } from "@r_masseater/masseater-utils/desktop-shell/media-notes";
-import { Button } from "@r_masseater/masseater-utils/ui/button";
+import { Button } from "@r_masseater/react-ui/button";
 import { Option } from "effect";
 import { useCallback } from "react";
 import type { ReactNode } from "react";
